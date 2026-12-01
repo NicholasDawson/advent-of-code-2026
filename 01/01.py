@@ -24,3 +24,10 @@ ids_sorted_by_count = sorted(count_by_id, key=count_by_id.__getitem__, reverse=T
 # Finally, multiply the top 3 IDs together to produce the answer
 answer = ids_sorted_by_count[0] * ids_sorted_by_count[1] * ids_sorted_by_count[2]
 print("Part 1:", answer)
+
+# =====================================
+# PART 2
+
+# Multiply the bottom 3 IDs together to produce the answer
+answer2 = ids_sorted_by_count[-1] * ids_sorted_by_count[-2] * ids_sorted_by_count[-3]
+print("Part 2:", answer2)
