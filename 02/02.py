@@ -13,7 +13,7 @@ current_waypoint = "r"
 total_distance = 0
 
 # Read the input character by character
-with open("./02/input.txt", "r") as file:
+with open("./02/sorted_program.txt", "r") as file:
     target = file.read(1)  # read 1 character
     while target != "\n":
         start_index = lookup_starting_index[current_waypoint]
