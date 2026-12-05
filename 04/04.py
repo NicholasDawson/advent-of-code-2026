@@ -1,68 +1,39 @@
 def solve(barcode: str) -> int:
-    # get counts of each character
-    character_counts = {}
-    for char in barcode:
-        if char not in character_counts:
-            character_counts[char] = 0
+    # modulo approach
+    for instruction_count in range(1, len(barcode)):
+        valid = True
+        character_indices = {}
+        for index, char in enumerate(barcode):
+            # skip question marks
+            if char == '?':
+                continue
 
-        character_counts[char] += 1
+            # otherwise find what repeating index a character has
+            mod_index = index % instruction_count
 
-    # if string has only one color type
-    if len(character_counts) == 1:
-        return 1
+            # set that mod_index to be this character
+            if mod_index not in character_indices:
+                character_indices[mod_index] = char
 
-    # if string has a single color only + all question marks just use that color
-    if len(character_counts) == 2 and "?" in character_counts:
-        return 1
+            # if a different character is already in that mod index - this is invalid (break)
+            elif mod_index in character_indices and character_indices[mod_index] != char:
+                valid = False
+                break
 
-    # if string has all unique colors (no duplicates) and no ?
-    if "?" not in character_counts and len(character_counts) == len(barcode):
-        return len(barcode)
+        if valid:
+            return instruction_count
 
-    # case of colors surrounded by ?
-    stripped_barcode = barcode.strip("?")
-    if (
-        "?" in character_counts
-        and len(barcode) - len(stripped_barcode) == character_counts["?"]
-    ):
-        return len(stripped_barcode)
-
-    # case of unique colors surrounding a single ? (r?b)
-    if (
-        len(stripped_barcode) >= 3
-        and len(stripped_barcode) % 2 == 1
-        and len(character_counts) == 3
-    ):
-        return 3
-
-    # case of unique colors surrounding a even number of ? (r??b) => rbrb which is repeatable
-    if (
-        len(stripped_barcode) >= 4
-        and len(stripped_barcode) % 2 == 0
-        and len(character_counts) == 3
-    ):
-        return 2
-
-    # then we actually have to figure the rest out...
-    raise ValueError(
-        f"No condition for this type of barcode: {barcode}",
-    )
-
+    # if no repeating pattern works, just return the length of the whole barcode
+    return len(barcode)
 
 # read each instruction and call the solver function on it
 instruction_count = 0
-missing_cases = 0
 
 with open("./04/input.txt", "r") as file:
     line = file.readline().rstrip()
     while line != "":
-        try:
-            instruction_count += solve(line)
-        except ValueError as error:
-            missing_cases += 1
-            print(error)
+        instruction_count += solve(line)
 
         line = file.readline().rstrip()
 
 print("Part 1:", instruction_count)
-print("Missing Cases:", missing_cases)
