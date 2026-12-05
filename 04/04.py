@@ -37,3 +37,14 @@ with open("./04/input.txt", "r") as file:
         line = file.readline().rstrip()
 
 print("Part 1:", instruction_count)
+
+# =========================================
+
+with open("./04/input.txt", "r") as file:
+    big_barcode = ''
+    line = file.readline().rstrip()
+    while line != "":
+        big_barcode += line
+        line = file.readline().rstrip()
+
+print("Part 2:", solve(big_barcode))
