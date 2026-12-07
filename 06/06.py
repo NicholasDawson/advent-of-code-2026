@@ -1,8 +1,8 @@
 # trying a hashmap where key = light_id, and value = all connected lights
 from math import sqrt
-from pprint import pprint
 
 wiring_map: dict[int, set[int]] = {}
+
 
 def add_to_wiring_map(id: int, connections: list[int]):
     # make sure the id is in the map
@@ -18,14 +18,15 @@ def add_to_wiring_map(id: int, connections: list[int]):
             wiring_map[c] = set()
         wiring_map[c].add(id)
 
+
 # read each line and parse connections to build an undirected graph
-with open('./06/input.txt', 'r') as file:
+with open("./06/testinput2.txt", "r") as file:
     line = file.readline().rstrip()
-    while line != '':
+    while line != "":
         # parse line into light ID and what its connected to
-        light_id, connections = line.split('-')
+        light_id, connections = line.split("-")
         light_id = int(light_id)
-        connections = [int(x) for x in connections.split(',')]
+        connections = [int(x) for x in connections.split(",")]
 
         add_to_wiring_map(light_id, connections)
 
@@ -43,15 +44,21 @@ for _ in range(grid_size):
 # are the only ones that have 2 connectsion
 starting_id = next(id for id in wiring_map if len(wiring_map[id]) == 2)
 
+
 def print_grid():
     # print out the grid
-    for row in grid:
-        for c in row:
+    for row_index, row in enumerate(grid):
+        for index, c in enumerate(row):
             if c is None:
-                print('_', end='')
+                print("[  ]", end="")
             else:
-                print('#', end='')
+                print(f"{c:04d}", end="")
+            if index < grid_size - 1:
+                print("--", end="")
         print()
+        if row_index < grid_size - 1:
+            print(" |    " * (grid_size))
+
 
 def print_grid_progress():
     lights_placed = 0
@@ -59,7 +66,8 @@ def print_grid_progress():
         for c in row:
             if c is not None:
                 lights_placed += 1
-    print(f'{lights_placed}\t / \t {grid_size**2}')
+    print(f"{lights_placed} / {grid_size**2}")
+
 
 # algo:
 # 1) pick an ID to start with, and assign
@@ -68,24 +76,30 @@ def print_grid_progress():
 # 3) if I hit a point where adding a connection is invalid then I return
 # False and bubble up where the original one tries in a new position
 
+
 def add_to_grid(id: int, grid_index: tuple[int, int]) -> bool:
     # place this id at this grid_index
     grid[grid_index[0]][grid_index[1]] = id
 
+    # debug print
+    print(f"ADD_TO_GRID(id={id}, grid_index={grid_index})")
+    print_grid()
+    print("=" * 45)
+
     # figure out what are the surrounding indices
     surrounding_indices = []
     # 1) right
-    if grid_index[1] < grid_size-1:
-        surrounding_indices.insert(0, (grid_index[0], grid_index[1]+1))
+    if grid_index[1] < grid_size - 1:
+        surrounding_indices.append((grid_index[0], grid_index[1] + 1))
     # 2) bottom
-    if grid_index[0] < grid_size-1:
-        surrounding_indices.insert(0, (grid_index[0]+1, grid_index[1]))
+    if grid_index[0] < grid_size - 1:
+        surrounding_indices.append((grid_index[0] + 1, grid_index[1]))
     # 3) left
     if grid_index[1] > 0:
-        surrounding_indices.insert(0, (grid_index[0], grid_index[1]-1))
+        surrounding_indices.append((grid_index[0], grid_index[1] - 1))
     # 4) top
     if grid_index[0] > 0:
-        surrounding_indices.insert(0, (grid_index[0]-1, grid_index[1]))
+        surrounding_indices.append((grid_index[0] - 1, grid_index[1]))
 
     # validate existing connections, any existing must be connected to this id
     valid = True
@@ -94,6 +108,9 @@ def add_to_grid(id: int, grid_index: tuple[int, int]) -> bool:
     for index in surrounding_indices:
         if grid[index[0]][index[1]] is not None:
             if grid[index[0]][index[1]] not in wiring_map[id]:
+                print(
+                    f"ℹ️ Connection invalid: {grid[index[0]][index[1]]} not in {wiring_map[id]} for id={id}"
+                )
                 valid = False
                 break
             else:
@@ -101,21 +118,25 @@ def add_to_grid(id: int, grid_index: tuple[int, int]) -> bool:
         else:
             open_spots.append(index)
 
-
     # if any of the connections already there aren't valid, then remove this
     # id from the grid and backtrack up
     if not valid:
+        print(f"ℹ️ Failed to add {id} because some existing connections arent valid")
         grid[grid_index[0]][grid_index[1]] = None
         return False
 
     # also check if the number of open spots matches the nunmber of connections that
     ids_to_connect = wiring_map[id].difference(ids_already_connected)
     if len(ids_to_connect) != len(open_spots):
+        print(
+            f"ℹ️ Failed to add {id} because open spots and ids to connect are not equal ids={len(ids_to_connect)} vs spots={len(open_spots)}"
+        )
         grid[grid_index[0]][grid_index[1]] = None
         return False
 
     # if there is nothing left to connect, just bail out early
     if len(ids_to_connect) == 0:
+        print(f"ℹ️ Added {id} successfully, nothing left to connect.")
         return True
 
     # major fuckup:
@@ -127,32 +148,31 @@ def add_to_grid(id: int, grid_index: tuple[int, int]) -> bool:
     # now try to place a new connection
     already_placed = []
     while len(ids_to_connect) > 0:
-        print_grid_progress()
-        # print_grid()
-        # print('=' * 45)
         new_id = ids_to_connect.pop()
         added = False
         for index in open_spots:
             # try to add to the grid
             # if successful move onto placing the next id
             if add_to_grid(new_id, index):
+                print(f"✅ Added {new_id} to {index}")
                 open_spots.remove(index)
-                already_placed.append(index)
                 added = True
                 break
             # if not successful
             else:
+                print(f"❌ Failed to add {new_id} to {index}")
                 # try to place in the next index
                 continue
         if not added:
+            print(f"📛 Could not find a spot to place {new_id}")
             grid[grid_index[0]][grid_index[1]] = None
             # clear out anything already placed that is invalid too
             for spot in already_placed:
                 grid[spot[0]][spot[1]] = None
             return False
 
+    print(f"ℹ️ Reached the end, {id} was added")
     return True
-
 
 
 # start with a corner at 0,0 (top left)
