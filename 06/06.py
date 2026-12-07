@@ -1,8 +1,6 @@
-# trying a hashmap where key = light_id, and value = all connected lights
 from math import sqrt
 
-DEBUG = True
-
+# trying a hashmap where key = light_id, and value = all connected lights
 wiring_map: dict[int, set[int]] = {}
 
 
@@ -72,122 +70,116 @@ def print_grid_progress():
     print(f"{lights_placed} / {grid_size**2}")
 
 
-# algo:
-# 1) pick an ID to start with, and assign
-# where one connection could go (start up for example)
-# 2) then recurse on that id to assign it's connections
-# 3) if I hit a point where adding a connection is invalid then I return
-# False and bubble up where the original one tries in a new position
-
-
-def add_to_grid(id: int, grid_index: tuple[int, int]) -> bool:
-    def failed_to_add():
-        grid[grid_index[0]][grid_index[1]] = None
-        placed.remove(id)
-
-    # if this id already placed, just bail out right away
-    if id in placed:
-        return True
-
-    # place this id at this grid_index
-    grid[grid_index[0]][grid_index[1]] = id
-    placed.add(id)
-
-    # debug print
-    print_grid_progress()
-    if DEBUG:
-        print(f"ADD_TO_GRID(id={id}, grid_index={grid_index})")
-        print_grid()
-        print("=" * 45)
-
-    # figure out what are the surrounding indices
-    surrounding_indices = []
-    # 1) right
-    if grid_index[1] < grid_size - 1:
-        surrounding_indices.append((grid_index[0], grid_index[1] + 1))
-    # 2) bottom
-    if grid_index[0] < grid_size - 1:
-        surrounding_indices.append((grid_index[0] + 1, grid_index[1]))
-    # 3) left
-    if grid_index[1] > 0:
-        surrounding_indices.append((grid_index[0], grid_index[1] - 1))
-    # 4) top
-    if grid_index[0] > 0:
-        surrounding_indices.append((grid_index[0] - 1, grid_index[1]))
-
-    # validate existing connections, any existing must be connected to this id
-    valid = True
-    open_spots = []
-    ids_already_connected = set()
-    for index in surrounding_indices:
-        if grid[index[0]][index[1]] is not None:
-            if grid[index[0]][index[1]] not in wiring_map[id]:
-                if DEBUG:
-                    print(
-                        f"ℹ️ Connection invalid: {grid[index[0]][index[1]]} not in {wiring_map[id]} for id={id}"
-                    )
-                valid = False
-                break
-            else:
-                ids_already_connected.add(grid[index[0]][index[1]])
-        else:
-            open_spots.append(index)
-
-    # if any of the connections already there aren't valid, then remove this
-    # id from the grid and backtrack up
-    if not valid:
-        if DEBUG:
-            print(f"ℹ️ Failed to add {id} because some existing connections arent valid")
-        failed_to_add()
-        return False
-
-    # also check if the number of open spots matches the nunmber of connections that
-    ids_to_connect = wiring_map[id].difference(ids_already_connected)
-    if len(ids_to_connect) != len(open_spots):
-        if DEBUG:
-            print(
-                f"ℹ️ Failed to add {id} because open spots and ids to connect are not equal ids={len(ids_to_connect)} vs spots={len(open_spots)}"
-            )
-        failed_to_add()
-        return False
-
-    # if there is nothing left to connect, just bail out early
-    if len(ids_to_connect) == 0:
-        if DEBUG:
-            print(f"ℹ️ Added {id} successfully, nothing left to connect.")
-        return True
-
-    while len(ids_to_connect) > 0:
-        # try to add the next connection
-        new_id = ids_to_connect.pop()
-        added = False
-        for index in open_spots:
-            # try to add to the grid
-            # if successful move onto placing the next id
-            if add_to_grid(new_id, index):
-                if DEBUG:
-                    print(f"✅ Added {new_id} to {index}")
-                open_spots.remove(index)
-                added = True
-                break
-            # if not successful
-            else:
-                if DEBUG:
-                    print(f"❌ Failed to add {new_id} to {index}")
-                # try to place in the next index
+def check_grid() -> bool:
+    for x, row in enumerate(grid):
+        for y, id in enumerate(row):
+            if id is None:
                 continue
-        if not added:
-            if DEBUG:
-                print(f"📛 Could not find a spot to place {new_id}")
-            failed_to_add()
-            return False
 
-    if DEBUG:
-        print(f"ℹ️ Reached the end for {id}")
+            surrounding_ids = set()
+            # 1) right
+            if y < grid_size - 1:
+                surrounding_ids.add(grid[x][y + 1])
+            # 2) bottom
+            if x < grid_size - 1:
+                surrounding_ids.add(grid[x + 1][y])
+            # 3) left
+            if y > 0:
+                surrounding_ids.add(grid[x][y - 1])
+            # 4) top
+            if x > 0:
+                surrounding_ids.add(grid[x - 1][y])
+
+            surrounding_ids.discard(None)
+
+            if not surrounding_ids.issubset(wiring_map[id]):
+                return False
     return True
 
 
-# start with a corner at 0,0 (top left)
-add_to_grid(starting_id, (0, 0))
+# algo:
+# 1) pick a corner, start trying to traverse right and basically do a spiral
 
-# print_grid()
+current_id = starting_id
+current_index = (0, 0)
+direction = 1
+while len(placed) < len(wiring_map):
+    print_grid()
+    print("=====================================")
+    if not check_grid():
+        raise ValueError("📛GRID BAD")
+    # place this id at this grid_index
+    grid[current_index[0]][current_index[1]] = current_id
+    placed.add(current_id)
+
+    # figure out what the next_index should be to target
+    next_index = None
+
+    # 1) right
+    if direction == 1:
+        next_index = (current_index[0], current_index[1] + 1)
+    # 2) bottom
+    elif direction == 2:
+        next_index = (current_index[0] + 1, current_index[1])
+    # 3) left
+    elif direction == 3:
+        next_index = (current_index[0], current_index[1] - 1)
+    # 4) top
+    elif direction == 4:
+        next_index = (current_index[0] - 1, current_index[1])
+    else:
+        raise ValueError("invalid direction")
+
+    # check if we hit a wall
+    if (
+        next_index[0] >= grid_size
+        or next_index[1] >= grid_size
+        or next_index[0] < 0
+        or next_index[1] < 0
+        or grid[next_index[0]][next_index[1]] is not None
+    ):
+        direction += 1
+        if direction > 4:
+            direction = 1
+
+        # assign new index if we hit a wall
+        # 1) right
+        if direction == 1:
+            next_index = (current_index[0], current_index[1] + 1)
+        # 2) bottom
+        elif direction == 2:
+            next_index = (current_index[0] + 1, current_index[1])
+        # 3) left
+        elif direction == 3:
+            next_index = (current_index[0], current_index[1] - 1)
+        # 4) top
+        elif direction == 4:
+            next_index = (current_index[0] - 1, current_index[1])
+
+    # now determine what ID should go there
+    next_id = None
+    next_id_connections = 999
+    print(f"currently looking for connections from {current_id}")
+    print("possible connections:", wiring_map[current_id].difference(placed))
+    for connection in wiring_map[current_id].difference(placed):
+        # the id needs to have 2 or less connections to be valid
+        # if there are multiple with 2, pick one it doesn't matter
+        valid_connections = wiring_map[connection].difference({current_id})
+        print(f"considering {connection}")
+        print(f"\t {len(valid_connections)} connections from here:", valid_connections)
+        if len(valid_connections) < next_id_connections:
+            print("next least, so making it the next_id")
+            next_id_connections = len(valid_connections)
+            next_id = connection
+
+    print(f"next_id = {next_id} | count = {next_id_connections}")
+
+    if next_id is None:
+        # hit the end, print out the final grid
+        print_grid()
+        middle_id = grid[grid_size // 2][grid_size // 2]
+        print("Part 1:", middle_id)
+        break
+
+    current_id = next_id
+    current_index = next_index
