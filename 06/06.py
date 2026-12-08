@@ -104,13 +104,23 @@ current_id = starting_id
 current_index = (0, 0)
 direction = 1
 while len(placed) < len(wiring_map):
+    # place this id at this grid_index
+    grid[current_index[0]][current_index[1]] = current_id
+    placed.add(current_id)
+
+    print(f"PLACING {current_id} at {current_index} | direction = {direction}")
     print_grid()
     print("=====================================")
     if not check_grid():
         raise ValueError("📛GRID BAD")
-    # place this id at this grid_index
-    grid[current_index[0]][current_index[1]] = current_id
-    placed.add(current_id)
+
+    if len(placed) == len(wiring_map):
+        # completed making the grid
+        print_grid()
+        middle_id = grid[grid_size // 2][grid_size // 2]
+        print("Part 1:", middle_id)
+        print("Part 1:", current_id)
+        break
 
     # figure out what the next_index should be to target
     next_index = None
@@ -127,13 +137,8 @@ while len(placed) < len(wiring_map):
     # 4) top
     elif direction == 4:
         next_index = (current_index[0] - 1, current_index[1])
-    else:
-        # completed making the grid
-        print_grid()
-        middle_id = grid[grid_size // 2][grid_size // 2]
-        print("Part 1:", middle_id)
-        print('Part 1:', current_id)
-        break
+
+    print("Next Index =", next_index)
 
     # check if we hit a wall
     if (
@@ -143,6 +148,7 @@ while len(placed) < len(wiring_map):
         or next_index[1] < 0
         or grid[next_index[0]][next_index[1]] is not None
     ):
+        print("HIT A WALL - SWITCHING DIRECTIONS")
         direction += 1
         if direction > 4:
             direction = 1
@@ -161,6 +167,8 @@ while len(placed) < len(wiring_map):
         elif direction == 4:
             next_index = (current_index[0] - 1, current_index[1])
 
+        print("NEW Next Index =", next_index)
+
     # at the next index, check its surrounding ids
     surrounding_indices = []
     # 1) right
@@ -177,17 +185,24 @@ while len(placed) < len(wiring_map):
         surrounding_indices.append((next_index[0] - 1, next_index[1]))
 
     # find ids connected to the next index
-    surrounding_ids = [grid[i[0]][i[1]] for i in surrounding_indices if grid[i[0]][i[1]] is not None]
+    surrounding_ids = [
+        grid[i[0]][i[1]] for i in surrounding_indices if grid[i[0]][i[1]] is not None
+    ]
 
     next_id = None
 
     # if there are more than 1 surrounding id, (because 1 is just the existing id we are branching from)
     # then we know the next_id should be the intersection of all the surrounding ids connections
     if len(surrounding_ids) > 1:
+        print("More than 1 surrounding ID", len(surrounding_ids))
         connections = wiring_map[surrounding_ids[0]]
         for id in surrounding_ids[1:]:
             # intersect with the first and surrounding ids
             connections = connections.intersection(wiring_map[id])
+
+        # now from the intersections, remove the ids that have already been placed
+        connections = connections.difference(placed)
+
         # now we should be left with one connection
         if len(connections) != 1:
             raise ValueError("Should only be 1 connection here, saw", len(connections))
@@ -196,6 +211,7 @@ while len(placed) < len(wiring_map):
 
     # if there are only 1 surrounding ID then we just have to pick by using the number of connections
     else:
+        print("only 1 surrounding ID...")
         # now determine what ID should go there
         next_id_connections = 999
         print(f"currently looking for connections from {current_id}")
@@ -205,14 +221,15 @@ while len(placed) < len(wiring_map):
             # if there are multiple with 2, pick one it doesn't matter
             valid_connections = wiring_map[connection].difference({current_id})
             print(f"considering {connection}")
-            print(f"\t {len(valid_connections)} connections from here:", valid_connections)
+            print(
+                f"\t {len(valid_connections)} connections from here:", valid_connections
+            )
             if len(valid_connections) < next_id_connections:
                 print("next least, so making it the next_id")
                 next_id_connections = len(valid_connections)
                 next_id = connection
 
         print(f"next_id = {next_id} | count = {next_id_connections}")
-
 
     current_id = next_id
     current_index = next_index
