@@ -71,15 +71,13 @@ def get_dependencies(raw_line: str) -> list[str]:
 
 # read each location line by line
 to_parse = []
-clues_by_key = {}
+all_lines = []
 with open("./07/input.txt", "r") as file:
     raw_line = file.readline().rstrip()
 
     while raw_line != "":
         to_parse.insert(0, raw_line)
-
-        segments = raw_line.split(" ")
-        clues_by_key[segments[0]] = " ".join(segments[1:])
+        all_lines.insert(0, raw_line)
 
         raw_line = file.readline().rstrip()
 
@@ -98,17 +96,36 @@ print("Part 1, shovel located at:", locations["SHOVEL"])
 # Now that we've located the shovel, we hit a dead end in terms of obvious clues
 # we likeley need to get more clever to determine this using like a system of equations
 
-# I want to first visualize the chain of dependencies starting at X working my way down
-unsolved_lines = {}
-for line in to_parse:
-    key = line.split(" ")[0]
-    unsolved_lines[key] = line
+# it seems like there are locations that have equivilent clues
+# maybe if I follow the chain I can solve it...
+#
+# similarities to jump I've found:
+# 1) two keys share the same clue
+# 2) one key has two clues
 
-deps = get_dependencies(unsolved_lines["X"])
-while len(deps) > 0:
-    next_dep = deps.pop()
-    if next_dep not in unsolved_lines:
-        print(f"❌{next_dep}")
-        continue
-    for d in get_dependencies(unsolved_lines[next_dep]):
-        deps.insert(0, d)
+clues_by_key = {}
+keys_by_clue = {}
+for line in all_lines:
+    segments = line.split(" ")
+    key = segments[0]
+    clue = " ".join(segments[1:])
+    clues_by_key[key] = clue
+    if clue not in keys_by_clue:
+        keys_by_clue[clue] = set()
+    keys_by_clue[clue].add(key)
+
+clue_chain = []
+current_location = "X"
+while current_location not in locations:
+    # get the clue of the current location
+    clue = clues_by_key[current_location]
+
+    # find what key matches that clue
+    matching_keys = keys_by_clue[clue].difference(current_location)
+
+    if len(matching_keys) != 1:
+        raise ValueError("clue should only match 1 other!")
+
+    key = matching_keys.pop()  # key that matches clue with current_location
+
+    # now we need to look at
