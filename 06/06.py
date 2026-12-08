@@ -128,7 +128,12 @@ while len(placed) < len(wiring_map):
     elif direction == 4:
         next_index = (current_index[0] - 1, current_index[1])
     else:
-        raise ValueError("invalid direction")
+        # completed making the grid
+        print_grid()
+        middle_id = grid[grid_size // 2][grid_size // 2]
+        print("Part 1:", middle_id)
+        print('Part 1:', current_id)
+        break
 
     # check if we hit a wall
     if (
@@ -156,30 +161,58 @@ while len(placed) < len(wiring_map):
         elif direction == 4:
             next_index = (current_index[0] - 1, current_index[1])
 
-    # now determine what ID should go there
+    # at the next index, check its surrounding ids
+    surrounding_indices = []
+    # 1) right
+    if next_index[1] < grid_size - 1:
+        surrounding_indices.append((next_index[0], next_index[1] + 1))
+    # 2) bottom
+    if next_index[0] < grid_size - 1:
+        surrounding_indices.append((next_index[0] + 1, next_index[1]))
+    # 3) left
+    if next_index[1] > 0:
+        surrounding_indices.append((next_index[0], next_index[1] - 1))
+    # 4) top
+    if next_index[0] > 0:
+        surrounding_indices.append((next_index[0] - 1, next_index[1]))
+
+    # find ids connected to the next index
+    surrounding_ids = [grid[i[0]][i[1]] for i in surrounding_indices if grid[i[0]][i[1]] is not None]
+
     next_id = None
-    next_id_connections = 999
-    print(f"currently looking for connections from {current_id}")
-    print("possible connections:", wiring_map[current_id].difference(placed))
-    for connection in wiring_map[current_id].difference(placed):
-        # the id needs to have 2 or less connections to be valid
-        # if there are multiple with 2, pick one it doesn't matter
-        valid_connections = wiring_map[connection].difference({current_id})
-        print(f"considering {connection}")
-        print(f"\t {len(valid_connections)} connections from here:", valid_connections)
-        if len(valid_connections) < next_id_connections:
-            print("next least, so making it the next_id")
-            next_id_connections = len(valid_connections)
-            next_id = connection
 
-    print(f"next_id = {next_id} | count = {next_id_connections}")
+    # if there are more than 1 surrounding id, (because 1 is just the existing id we are branching from)
+    # then we know the next_id should be the intersection of all the surrounding ids connections
+    if len(surrounding_ids) > 1:
+        connections = wiring_map[surrounding_ids[0]]
+        for id in surrounding_ids[1:]:
+            # intersect with the first and surrounding ids
+            connections = connections.intersection(wiring_map[id])
+        # now we should be left with one connection
+        if len(connections) != 1:
+            raise ValueError("Should only be 1 connection here, saw", len(connections))
 
-    if next_id is None:
-        # hit the end, print out the final grid
-        print_grid()
-        middle_id = grid[grid_size // 2][grid_size // 2]
-        print("Part 1:", middle_id)
-        break
+        next_id = connections.pop()
+
+    # if there are only 1 surrounding ID then we just have to pick by using the number of connections
+    else:
+        # now determine what ID should go there
+        next_id_connections = 999
+        print(f"currently looking for connections from {current_id}")
+        print("possible connections:", wiring_map[current_id].difference(placed))
+        for connection in wiring_map[current_id].difference(placed):
+            # the id needs to have 2 or less connections to be valid
+            # if there are multiple with 2, pick one it doesn't matter
+            valid_connections = wiring_map[connection].difference({current_id})
+            print(f"considering {connection}")
+            print(f"\t {len(valid_connections)} connections from here:", valid_connections)
+            if len(valid_connections) < next_id_connections:
+                print("next least, so making it the next_id")
+                next_id_connections = len(valid_connections)
+                next_id = connection
+
+        print(f"next_id = {next_id} | count = {next_id_connections}")
+
 
     current_id = next_id
     current_index = next_index
