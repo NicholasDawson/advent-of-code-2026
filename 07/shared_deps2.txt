@@ -1,0 +1,69 @@
+['NRSSJ', 'TNP']         | NRSSJ is between TNP and GKM
+['TRFC']                 | BTCHP is between DJVW and TRFC
+['QWTKM']                | QWTKM is between FBQDP and WVR
+['SVF']                  | DKSP is between JHK and SVF
+['RGP']                  | RGP is between SVBC and FKDWDD
+['VTWSM']                | DHPQPK is between MNWQ and VTWSM
+['TKH']                  | RJMCJN is between TKH and FMPQC
+['SMVNCC']               | QGBR is between DFD and SMVNCC
+['JHTV']                 | CMHTF is between JHTV and WCKFM
+['TTDNW']                | TTDNW is between NKP and GS
+['MMQNJM']               | MMQNJM is between QCRDPD and PJGWQ
+['VQSGGM']               | NMBQDF is between VQSGGM and NNQTPD
+['BCMJJM']               | BCMJJM is between BSQCB and SDK
+['SBM']                  | NRMQQW is between SBM and WKPKT
+['HJBK', 'DTQSK']        | HJBK is between WKPKT and DTQSK
+['QWTKM']                | VNVPJH is between NQ and QWTKM
+['HSWK']                 | DQCCQ is between DRH and HSWK
+['HQM']                  | BHQCDM is between HQM and SQDM
+['GWVNKR', 'NRHRD']      | GWVNKR is between SJ and NRHRD
+['QM']                   | GST is between QM and DCKBGS
+['FPTSJ']                | FPTSJ is between HRW and VG
+['QM']                   | JGF is between MVCBFH and QM
+['QQB', 'RH']            | QQB is between RH and QVSB
+['TTDNW']                | STC is between JHDRNK and TTDNW
+['QT']                   | BRH is between QT and HDBK
+['BM']                   | FSG is between BM and KFMP
+['KQCVMW']               | HQSJR is between KQCVMW and BTMBPJ
+['SMVNCC']               | NSNG is between QC and SMVNCC
+['FHS']                  | QKQ is between FWSC and FHS
+['DSSV']                 | DSSV is between GCPGHV and WGN
+['KBQH']                 | WG is between KBQH and BK
+['CMQ']                  | CMQ is between HHNJ and DFNCNW
+['KQCRJ']                | DBFB is between KQCRJ and FKJJH
+['PNW']                  | MDC is between RBMBC and PNW
+['TGJSCS']               | TGJSCS is between TPSSP and RQDM
+['DQNPK']                | DQNPK is between HF and FNW
+['TTQ']                  | TTQ is between MNK and PWMNR
+['WPMNWF', 'QQNQFF']     | WPMNWF is between WK and QQNQFF
+['VFWSTF']               | VFWSTF is between GFQ and PQW
+['QKTR']                 | QKTR is between RCT and VVNNDH
+['MF']                   | MF is between PMPH and BGWV
+['GTHNPD']               | KBJS is between SKCK and GTHNPD
+['SNSC']                 | NSFTH is between RPGKK and SNSC
+['TVS']                  | JCPSKJ is between JGC and TVS
+['MKQVSJ']               | MKQVSJ is between KTTH and HV
+['KSWQK']                | KSWQK is between WCRMQQ and SB
+['FF']                   | HQJWBK is between SHBS and FF
+['PHF']                  | DKSP is between PHF and NNQTPD
+['MMPCB']                | MMPCB is between HNNQ and GRWMMR
+['QNT']                  | PK is between KFMP and QNT
+['TDGDB']                | TGGPVC is between BFBSQC and TDGDB
+['BPP']                  | KCGF is between SJ and BPP
+['WHJJ', 'QMTWSS']       | WHJJ is between VFVBRH and QMTWSS
+['TBSVJJ']               | TBSVJJ is between DHPB and PG
+['PKFV']                 | PKFV is between JFJB and WM
+['NSD']                  | NSD is between DM and WHV
+['GTHNPD']               | RCT is between WBMDJR and GTHNPD
+['QS']                   | WWWFR is between NSNG and QS
+['GKNNR']                | RNM is between MCMJWP and GKNNR
+['QH']                   | QH is between JDHQBD and GNTWSV
+['GHP']                  | GHP is between NGDGK and HWVF
+['GQDVQ', 'DDCF']        | GQDVQ is between DDCF and WCC
+['RCCVS']                | PM is between FPKN and RCCVS
+['NFRR', 'PPMPCQ']       | NFRR is between WWSV and PPMPCQ
+['WFRGQ']                | NM is between WFRGQ and CR
+['QRMD']                 | QRMD is between KM and BMJPKV
+['JNR']                  | JNR is between BJG and NVMWD
+['FTDW']                 | FTDW is between NGM and WGQ
+['VJRRPC']               | MVKTH is between QMBNS and VJRRPC

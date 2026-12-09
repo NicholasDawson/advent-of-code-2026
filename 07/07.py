@@ -1,3 +1,5 @@
+from sys import exit
+
 locations: dict[str, tuple[int, int]] = {}  # example "A" -> (10606, 13707)
 
 
@@ -35,11 +37,16 @@ def parse_line(raw_line: str) -> bool:
                 locations[key] = (offset[0], offset[1])
                 return True
 
-            key1 = segments[4]
+            key1 = segments[4]  # X in the example (key is Y)
             if key1 not in locations:
-                return False
+                # if X is not defined, try flipping the statement around in case Y is already
+                if key in locations:
+                    location = locations[key]
+                    x = location[0] - offset[0]  # negate the offset
+                    y = location[1] - offset[1]  # negate the offset
+                    locations[key1] = (x, y)
+                    return True
             else:
-                offset = [int(x) for x in segments[2].split(",")]
                 location1 = locations[key1]
                 x = location1[0] + offset[0]
                 y = location1[1] + offset[1]
@@ -48,25 +55,25 @@ def parse_line(raw_line: str) -> bool:
 
 
 def get_dependencies(raw_line: str) -> list[str]:
-    print(raw_line)
     segments = raw_line.split(" ")
+    key = segments[0]
 
     third_seg = segments[2]
     match third_seg:
         # X is at 123,456
         case "at":
-            return []
+            return [key]
 
         # Z is between X and Y
         case "between":
             key1 = segments[3]
             key2 = segments[5]
-            return [key1, key2]
+            return [key, key1, key2]
 
         # Y is -2,+8 from X
         case _:
             key1 = segments[4]
-            return [key1]
+            return [key, key1]
 
 
 # read each location line by line
@@ -91,6 +98,22 @@ while len(to_parse) > 0 and "SHOVEL" not in locations:
         to_parse.insert(0, clue)
 
 print("Part 1, shovel located at:", locations["SHOVEL"])
+
+
+# Check to see if there are any shared deps or links between what's found so far and what is not
+shared_links = set()
+for line in to_parse:
+    deps = get_dependencies(line)
+    deps_solved = []
+    for dep in deps:
+        if dep in locations:
+            shared_links.add(dep)
+            deps_solved.append(dep)
+    if deps_solved:
+        print(f"{deps_solved}{(25 - len(deps_solved.__repr__())) * ' '}| {line}")
+print("Shared Links:", shared_links)
+
+exit()
 
 # ======================================================
 # Now that we've located the shovel, we hit a dead end in terms of obvious clues
