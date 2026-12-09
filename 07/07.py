@@ -1,3 +1,4 @@
+from math import floor
 from sys import exit
 
 locations: dict[str, tuple[int, int]] = {}  # example "A" -> (10606, 13707)
@@ -15,19 +16,52 @@ def parse_line(raw_line: str) -> bool:
             locations[key] = (coords[0], coords[1])
             return True
 
-        # Z is between X and Y
+        # X is between Y and Z
         case "between":
-            key1 = segments[3]
-            key2 = segments[5]
-            if key1 not in locations or key2 not in locations:
+            # equations to solve for 1 given the other 2:
+            # X = 0.5Y + 0.5Z
+            # Y =   2X -    Z
+            # Z =   2X -    Y
+
+            # key = X
+            key1 = segments[3]  # = Y
+            key2 = segments[5]  # = Z
+
+            # at least 2 keys must be solved already
+            solved = {x for x in [key, key1, key2] if x in locations}
+            if len(solved) < 2:
                 return False
-            else:
+
+            # if we have two keys we can solve for the third
+            if key1 in locations and key2 in locations:
+                # We have Y and Z so...
+                # X = 0.5Y + 0.5Z
                 location1 = locations[key1]
                 location2 = locations[key2]
-                x = location1[0] - ((location1[0] - location2[0]) // 2)
-                y = location1[1] - ((location1[1] - location2[1]) // 2)
+                x = floor(location1[0] / 2 + location2[0] / 2)
+                y = floor(location1[1] / 2 + location2[1] / 2)
                 locations[key] = (x, y)
                 return True
+            elif key in locations and key2 in locations:
+                # We have X and Z so...
+                # Y =   2X -    Z
+                location = locations[key]
+                location2 = locations[key2]
+                x = floor(2 * location[0] - location2[0])
+                y = floor(2 * location[1] - location2[1])
+                locations[key1] = (x, y)
+                return True
+            elif key in locations and key1 in locations:
+                # We have X and Y so...
+                # Z =   2X -    Y
+                location = locations[key]
+                location1 = locations[key1]
+                x = floor(2 * location[0] - location1[0])
+                y = floor(2 * location[1] - location1[1])
+                locations[key2] = (x, y)
+                return True
+            else:
+                return False
 
         # Y is -2,+8 from X
         case _:
@@ -46,6 +80,8 @@ def parse_line(raw_line: str) -> bool:
                     y = location[1] - offset[1]  # negate the offset
                     locations[key1] = (x, y)
                     return True
+                else:
+                    return False
             else:
                 location1 = locations[key1]
                 x = location1[0] + offset[0]
@@ -89,7 +125,8 @@ with open("./07/input.txt", "r") as file:
         raw_line = file.readline().rstrip()
 
 
-while len(to_parse) > 0 and "SHOVEL" not in locations:
+while len(to_parse) > 528:
+    # print(len(to_parse))
     clue = to_parse.pop()
 
     # if the clue couldn't be parsed yet
@@ -102,6 +139,8 @@ print("Part 1, shovel located at:", locations["SHOVEL"])
 
 # Check to see if there are any shared deps or links between what's found so far and what is not
 shared_links = set()
+unsolved_locations = set()
+unsolved_lines = []
 for line in to_parse:
     deps = get_dependencies(line)
     deps_solved = []
@@ -109,9 +148,23 @@ for line in to_parse:
         if dep in locations:
             shared_links.add(dep)
             deps_solved.append(dep)
+        else:
+            unsolved_locations.add(dep)
     if deps_solved:
         print(f"{deps_solved}{(25 - len(deps_solved.__repr__())) * ' '}| {line}")
-print("Shared Links:", shared_links)
+    else:
+        unsolved_lines.append(line)
+print(
+    f"\n\n{len(unsolved_locations)} unsolved locations remaining:", unsolved_locations
+)
+
+print("=" * 25)
+for line in unsolved_lines:
+    print(line)
+print("=" * 25)
+
+print(f"\n\n{len(locations)} solved locations:", locations.keys())
+
 
 exit()
 

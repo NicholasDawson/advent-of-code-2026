@@ -1,0 +1,6 @@
+X is between Y and Z
+
+equations to solve for 1 given the other 2:
+X = 0.5Y + 0.5Z
+Y =   2X -    Z
+Z =   2X -    Y

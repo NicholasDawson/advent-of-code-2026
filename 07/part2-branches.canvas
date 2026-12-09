@@ -82,7 +82,7 @@
 		{
 			"id":"cec800ede1ae027f",
 			"type":"text",
-			"text":"Observation: NWRD has no clues that actually define it, but we can invert these clues...\n\nIf PDWP is -125,+163 from NWRD\n\nThen NWRD must be +125,-163 from PDWP",
+			"text":"~~Observation: NWRD has no clues that actually define it, but we can invert these clues...~~\n\n~~If PDWP is -125,+163 from NWRD~~\n\n~~Then NWRD must be +125,-163 from PDWP~~",
 			"dynamicHeight":true,
 			"styleAttributes":{},
 			"x":-920,
@@ -193,19 +193,19 @@
 		{
 			"id":"b5867b5b6ef55651",
 			"type":"text",
-			"text":"Observation: there are a lot of cases where you know 1 or 2 of the variables in a `X is between Y and Z` scenario",
+			"text":"Observation: there are a lot of cases where you know 1 or 2 of the variables in a `X is between Y and Z` scenario - these are the only shared links between the solved portion of the puzzle and unsolved",
 			"dynamicHeight":true,
 			"styleAttributes":{},
 			"x":-920,
 			"y":-380,
 			"width":260,
-			"height":160,
+			"height":240,
 			"color":"4"
 		},
 		{
 			"id":"d8bf819d22f69117",
 			"type":"text",
-			"text":"There are actual cases of this in the missing data, if I parse these - I can get a lot",
+			"text":"~~There are actual cases of this in the missing data, if I parse these - I can get a lot~~",
 			"dynamicHeight":true,
 			"styleAttributes":{},
 			"x":-1420,
@@ -213,6 +213,17 @@
 			"width":260,
 			"height":100,
 			"color":"4"
+		},
+		{
+			"id":"2de198fc1055990a",
+			"type":"text",
+			"text":"SOLVED",
+			"dynamicHeight":true,
+			"styleAttributes":{},
+			"x":-1420,
+			"y":460,
+			"width":260,
+			"height":60
 		}
 	],
 	"edges":[
@@ -352,6 +363,15 @@
 			"fromSide":"left",
 			"toNode":"d8bf819d22f69117",
 			"toSide":"right"
+		},
+		{
+			"id":"e6316ca5910dea26",
+			"styleAttributes":{},
+			"toFloating":false,
+			"fromNode":"d8bf819d22f69117",
+			"fromSide":"bottom",
+			"toNode":"2de198fc1055990a",
+			"toSide":"top"
 		}
 	],
 	"metadata":{

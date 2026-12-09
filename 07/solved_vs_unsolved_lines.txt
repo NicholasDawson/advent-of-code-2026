@@ -1,0 +1,554 @@
+unsolved lines with at least 1 dep that has been solved:
+['NRSSJ', 'TNP']         | NRSSJ is between TNP and GKM
+['TRFC']                 | BTCHP is between DJVW and TRFC
+['QWTKM']                | QWTKM is between FBQDP and WVR
+['SVF']                  | DKSP is between JHK and SVF
+['RGP']                  | RGP is between SVBC and FKDWDD
+['VTWSM']                | DHPQPK is between MNWQ and VTWSM
+['TKH']                  | RJMCJN is between TKH and FMPQC
+['SMVNCC']               | QGBR is between DFD and SMVNCC
+['JHTV']                 | CMHTF is between JHTV and WCKFM
+['TTDNW']                | TTDNW is between NKP and GS
+['MMQNJM']               | MMQNJM is between QCRDPD and PJGWQ
+['VQSGGM']               | NMBQDF is between VQSGGM and NNQTPD
+['BCMJJM']               | BCMJJM is between BSQCB and SDK
+['SBM']                  | NRMQQW is between SBM and WKPKT
+['HJBK', 'DTQSK']        | HJBK is between WKPKT and DTQSK
+['QWTKM']                | VNVPJH is between NQ and QWTKM
+['HSWK']                 | DQCCQ is between DRH and HSWK
+['HQM']                  | BHQCDM is between HQM and SQDM
+['GWVNKR', 'NRHRD']      | GWVNKR is between SJ and NRHRD
+['QM']                   | GST is between QM and DCKBGS
+['FPTSJ']                | FPTSJ is between HRW and VG
+['QM']                   | JGF is between MVCBFH and QM
+['QQB', 'RH']            | QQB is between RH and QVSB
+['TTDNW']                | STC is between JHDRNK and TTDNW
+['QT']                   | BRH is between QT and HDBK
+['BM']                   | FSG is between BM and KFMP
+['KQCVMW']               | HQSJR is between KQCVMW and BTMBPJ
+['SMVNCC']               | NSNG is between QC and SMVNCC
+['FHS']                  | QKQ is between FWSC and FHS
+['DSSV']                 | DSSV is between GCPGHV and WGN
+['KBQH']                 | WG is between KBQH and BK
+['CMQ']                  | CMQ is between HHNJ and DFNCNW
+['KQCRJ']                | DBFB is between KQCRJ and FKJJH
+['PNW']                  | MDC is between RBMBC and PNW
+['TGJSCS']               | TGJSCS is between TPSSP and RQDM
+['DQNPK']                | DQNPK is between HF and FNW
+['TTQ']                  | TTQ is between MNK and PWMNR
+['WPMNWF', 'QQNQFF']     | WPMNWF is between WK and QQNQFF
+['VFWSTF']               | VFWSTF is between GFQ and PQW
+['QKTR']                 | QKTR is between RCT and VVNNDH
+['MF']                   | MF is between PMPH and BGWV
+['GTHNPD']               | KBJS is between SKCK and GTHNPD
+['SNSC']                 | NSFTH is between RPGKK and SNSC
+['TVS']                  | JCPSKJ is between JGC and TVS
+['MKQVSJ']               | MKQVSJ is between KTTH and HV
+['KSWQK']                | KSWQK is between WCRMQQ and SB
+['FF']                   | HQJWBK is between SHBS and FF
+['PHF']                  | DKSP is between PHF and NNQTPD
+['MMPCB']                | MMPCB is between HNNQ and GRWMMR
+['QNT']                  | PK is between KFMP and QNT
+['TDGDB']                | TGGPVC is between BFBSQC and TDGDB
+['BPP']                  | KCGF is between SJ and BPP
+['WHJJ', 'QMTWSS']       | WHJJ is between VFVBRH and QMTWSS
+['TBSVJJ']               | TBSVJJ is between DHPB and PG
+['PKFV']                 | PKFV is between JFJB and WM
+['NSD']                  | NSD is between DM and WHV
+['GTHNPD']               | RCT is between WBMDJR and GTHNPD
+['QS']                   | WWWFR is between NSNG and QS
+['GKNNR']                | RNM is between MCMJWP and GKNNR
+['QH']                   | QH is between JDHQBD and GNTWSV
+['GHP']                  | GHP is between NGDGK and HWVF
+['GQDVQ', 'DDCF']        | GQDVQ is between DDCF and WCC
+['RCCVS']                | PM is between FPKN and RCCVS
+['NFRR', 'PPMPCQ']       | NFRR is between WWSV and PPMPCQ
+['WFRGQ']                | NM is between WFRGQ and CR
+['QRMD']                 | QRMD is between KM and BMJPKV
+['JNR']                  | JNR is between BJG and NVMWD
+['FTDW']                 | FTDW is between NGM and WGQ
+['VJRRPC']               | MVKTH is between QMBNS and VJRRPC
+
+
+658 unsolved locations remaining: {'KVQTFG', 'QTVQCJ', 'WGQ', 'QCPQVF', 'BQCR', 'PJKPB', 'PMG', 'WNH', 'VVTGKM', 'BHQCDM', 'TS', 'CRD', 'PKWHJH', 'NNHBJQ', 'WPBGG', 'NBCMVB', 'BRH', 'NSFTH', 'BJ', 'QQPB', 'TNVH', 'CHWN', 'KMK', 'MG', 'NJRDQF', 'NGG', 'BTMBPJ', 'CSK', 'KWVJ', 'JSR', 'JNF', 'DBRRN', 'SGW', 'QHT', 'VNJRJ', 'KHMWM', 'QJNBV', 'HF', 'TD', 'FSG', 'KSFFB', 'PDWP', 'DVN', 'RBJ', 'STC', 'MW', 'WQTPJS', 'JBDGTC', 'WSTT', 'DHGP', 'VKM', 'JDHQBD', 'BSR', 'FWVDB', 'VC', 'GRWMMR', 'PQW', 'QSGGGV', 'VVPV', 'QMBNS', 'MNWSV', 'SHVT', 'WSH', 'BJG', 'QVKQ', 'QFSMHS', 'RHWHP', 'NGWMJ', 'VSPQ', 'BSBHSJ', 'PG', 'QVGK', 'FBQDP', 'WSTQ', 'PSG', 'MHCGTK', 'KCGF', 'PRVB', 'MVGSKR', 'CR', 'FKWW', 'CRJ', 'RNR', 'FKV', 'KSQJS', 'GPBQMS', 'HRTD', 'CCMN', 'NQ', 'PWB', 'KN', 'HV', 'SFRVK', 'FPV', 'QJTSW', 'BF', 'KDHJR', 'RNPH', 'SVMFKD', 'WTDPW', 'JFJB', 'JDNMHQ', 'TJVN', 'WDKCMB', 'THF', 'PNDDS', 'DGTJ', 'WSPC', 'HWBGQ', 'RWKFP', 'JBHT', 'CF', 'FKKD', 'FFP', 'DR', 'KP', 'DVFNQW', 'RHCSJ', 'NDVBPG', 'FCCPF', 'QTWN', 'PF', 'MQR', 'WGHKDK', 'BDC', 'WQS', 'MJCM', 'BBV', 'RSD', 'BTCHP', 'KRN', 'FHW', 'MTPDCB', 'FWTQ', 'DRPSWQ', 'GJWFWR', 'WCKFM', 'QWPV', 'DNGJW', 'TP', 'NKP', 'F', 'SGM', 'QC', 'CJT', 'GH', 'FHM', 'VTFKT', 'DPFT', 'PM', 'RPGKK', 'RPBF', 'RSVS', 'HHH', 'DSPW', 'TRMSNS', 'RBN', 'HN', 'SFTT', 'QVSB', 'KBJJ', 'WMGKG', 'GHQVDD', 'NHKGJB', 'DKTGQR', 'VRJCD', 'HWVF', 'GST', 'NGDGK', 'PHQWWF', 'RNJGHP', 'DFJGRK', 'SKCK', 'DQCCQ', 'FH', 'RKF', 'JT', 'PKSGQ', 'PJGWQ', 'FJHNMK', 'RN', 'BS', 'STTNGQ', 'RWPKC', 'DHPB', 'FMPQC', 'CNP', 'QNN', 'RQ', 'PVJDH', 'JTTPNG', 'KJMWWP', 'RK', 'WN', 'BVNCG', 'WWWFR', 'HHHB', 'WHV', 'SND', 'VQNTS', 'DTKT', 'JQV', 'SJ', 'GT', 'WMGS', 'FKDQWB', 'KNGNJG', 'TNMBQS', 'FVJ', 'DVV', 'VSBF', 'MHHSST', 'PMBDSR', 'HDCGMJ', 'FQMJ', 'NWRD', 'TBBW', 'BN', 'PK', 'PFGRG', 'QBHTTV', 'KNQTHD', 'SHBS', 'PPS', 'MFC', 'GSK', 'RQVPDJ', 'QDDCJ', 'BVVVK', 'BBTBW', 'MNTVTV', 'VNVPJH', 'NM', 'RQDM', 'NNVPTC', 'PBSTTP', 'CPDR', 'FBSFFD', 'TVBQR', 'HVVPB', 'VGGCHR', 'DNWN', 'NMNF', 'FVRS', 'DQGNJH', 'FRG', 'BTH', 'NFG', 'HJ', 'SBHK', 'CBMH', 'QR', 'NGT', 'JVH', 'CSSVG', 'DSCC', 'TWT', 'GDC', 'CMHTF', 'GMPDRG', 'BWSMQ', 'TTQKQN', 'JRDMQK', 'QRMVHW', 'RHDSGD', 'FKQM', 'HCRBG', 'JGVSJJ', 'X', 'JC', 'BDDFK', 'SVBC', 'KTTH', 'SHJR', 'NJRGDH', 'KBGVP', 'GFQ', 'CSH', 'NNCWP', 'D', 'SQ', 'MBFFFS', 'JFTG', 'TKK', 'DCKBGS', 'PJ', 'RF', 'VMW', 'MVCBFH', 'RS', 'GQPMRG', 'WGKDD', 'NNQTPD', 'PMPH', 'NT', 'PGS', 'RTSFTF', 'DNSQ', 'HRK', 'DKSP', 'THBS', 'DJVW', 'KMQPNQ', 'DDKNK', 'DBFB', 'QB', 'FNW', 'MVKTH', 'BJNC', 'MHT', 'CMMJM', 'NDW', 'TSSP', 'GQKBDP', 'TQNQHS', 'HHNJ', 'GNWQFH', 'BBR', 'FQVVMB', 'RBMBC', 'VNQRVB', 'GQBK', 'MCMJWP', 'DRGGN', 'RTQ', 'VWRFK', 'QF', 'SCBJFC', 'VCP', 'TVHFSB', 'NWJF', 'DFG', 'WG', 'JWKS', 'WVR', 'HWSWHG', 'TSN', 'FCVRV', 'MRR', 'NDSPHH', 'QWVF', 'JMSP', 'DFD', 'PVMMGB', 'NRBFV', 'DVBSBC', 'WHK', 'BJWBWN', 'BKKW', 'HJDR', 'NFVMNH', 'NQKHCS', 'GHK', 'HPS', 'TRFRPP', 'VSWHDJ', 'SMQGD', 'VQ', 'SJFHWH', 'GGHVQ', 'HJHW', 'JKRP', 'JBVK', 'PBRCHT', 'RNK', 'BH', 'JHK', 'W', 'NGDKBM', 'MNK', 'BBVS', 'NCDT', 'WKDW', 'SDRH', 'NDMP', 'VSC', 'DVKTPN', 'QKQ', 'HW', 'SQHS', 'FKDWDD', 'GF', 'RTRCBD', 'VQDHC', 'HNNQ', 'CN', 'QSB', 'KHTG', 'NQCSD', 'GKM', 'NGQPC', 'MDQMJ', 'NSCHBQ', 'HHS', 'CB', 'WMPS', 'HVSDQ', 'GMFJC', 'KBJS', 'NPJQ', 'DHPQPK', 'PSHTV', 'DRH', 'HRW', 'BSQCB', 'WM', 'NMBQDF', 'JP', 'KFMP', 'BK', 'MRS', 'RP', 'GCQB', 'VDN', 'DVSBN', 'QCS', 'TRDMHW', 'MTK', 'CTV', 'QCRDPD', 'FKJJH', 'SKGFRR', 'KNFKMK', 'SDK', 'CDBR', 'JDCP', 'RWK', 'CMQVP', 'JV', 'FCJ', 'MVGVWF', 'JGBJH', 'SK', 'VPQQV', 'WGN', 'BJJG', 'DVPTHW', 'RNM', 'RCQK', 'BFBSQC', 'NBGKST', 'JGC', 'SKV', 'CDBW', 'PR', 'WBMDJR', 'QQPCPW', 'BDJ', 'HJFNS', 'HSJFPR', 'CS', 'QTS', 'DB', 'GB', 'BKD', 'CQC', 'DJCH', 'JBVCCF', 'VG', 'BKTTQP', 'GSFPN', 'WGGMQB', 'BGWV', 'RBHD', 'KMN', 'TGP', 'STFHMF', 'FQTWP', 'GJKFQ', 'WRGHT', 'QHPPVN', 'GGJQ', 'CHQ', 'KTBGTN', 'GCWM', 'QBTC', 'TWJ', 'MSPTFN', 'JNPP', 'KKPJNW', 'BVPVCC', 'NGM', 'CHQT', 'QQBQMH', 'DBW', 'GVB', 'WCC', 'FPKN', 'SDM', 'JFSF', 'SCTJ', 'JSJ', 'GS', 'WTDN', 'DKD', 'WWNHJV', 'JPTTBB', 'NSNG', 'FWSC', 'QRF', 'RB', 'HQG', 'SQRCQH', 'HQSJR', 'CP', 'BWJ', 'FHTP', 'QJ', 'WKPKT', 'KBPC', 'KM', 'GGPKPV', 'MCGG', 'CPM', 'HTJ', 'HDBK', 'JGF', 'HFGDCB', 'NC', 'BWNGP', 'BW', 'RJMCJN', 'PNB', 'MHWJT', 'SB', 'HHRV', 'GC', 'GCPGHV', 'MNWQ', 'MQBSS', 'VVNNDH', 'NRMQQW', 'DKC', 'PVJN', 'BQMS', 'JHVGN', 'DMW', 'STG', 'NJTGBD', 'JKQ', 'NGPPRF', 'GG', 'BMJPKV', 'KSRNPQ', 'MND', 'JHDRNK', 'RDMRQG', 'JQ', 'CQVG', 'WT', 'CCK', 'SP', 'GNTWSV', 'DRNSH', 'MCRRP', 'DP', 'JCPSKJ', 'VFVBRH', 'NQTGVS', 'BDQ', 'TPSSP', 'PWMNR', 'QQ', 'HPTNV', 'BNWDRB', 'TCD', 'WKNJ', 'SSPCTK', 'SF', 'VHRD', 'BDB', 'DKK', 'WS', 'GRBQQ', 'WD', 'BWTW', 'RTDRJB', 'CHSGT', 'WPDC', 'JS', 'JFJNG', 'JFNF', 'SS', 'GHRT', 'QGBR', 'QVB', 'VRDHD', 'DMDT', 'HP', 'VQSRDR', 'NVKNSQ', 'RCT', 'KPKG', 'WDCSN', 'NWJH', 'QD', 'QRDR', 'TV', 'HQJWBK', 'FTM', 'FRFPVP', 'RQQR', 'FBGS', 'QPMR', 'RSMDF', 'HTQ', 'HMQSWB', 'GQS', 'SQWP', 'DJ', 'FPVTBH', 'JCHVT', 'BVRBJC', 'BBFHR', 'VS', 'WRJN', 'DFSTDD', 'JRWSHH', 'PNVKBC', 'WK', 'TVR', 'VPJCW', 'KWMMV', 'HM', 'KR', 'JTVT', 'KGGM', 'QJVBHP', 'MJVS', 'DFNCNW', 'PVWN', 'MTVTM', 'CFTK', 'WWN', 'MDGW', 'GNNGSB', 'DM', 'MQRSF', 'FKBQ', 'TM', 'MDC', 'SQDM', 'TTBFHD', 'MN', 'HCWKJB', 'WCRMQQ', 'BSM', 'HCJ', 'WR', 'WWSV', 'TGVQ', 'PRVNB', 'NCK', 'WBPW', 'TGGPVC', 'RVBV', 'NVMWD', 'SMVRQ'}
+
+=========================
+KMK is between HWBGQ and QQBQMH
+PBSTTP is between FQVVMB and RSVS
+FFP is between SF and HTJ
+NNCWP is +5,+368 from HNNQ
+PM is between FPKN and NJTGBD
+JMSP is between MVGVWF and RBN
+MDC is between RBMBC and TGP
+VQNTS is +330,-88 from RSMDF
+TV is +346,+183 from RB
+STC is +101,-224 from SGM
+HCWKJB is -60,+30 from RNR
+RF is between JQ and BVNCG
+VMW is between JGVSJJ and RDMRQG
+JQV is between BWSMQ and CNP
+NQCSD is between CNP and BWSMQ
+TRDMHW is between GG and SHVT
+PMG is between FQMJ and FKQM
+JMSP is between D and MVGVWF
+JFJB is +250,-188 from BSBHSJ
+MDGW is between FHM and NMNF
+MDQMJ is +194,+4 from CCK
+NSFTH is between HM and QMBNS
+STC is +101,-224 from DTKT
+NDSPHH is between NGQPC and KNQTHD
+WNH is between GG and SHVT
+HQJWBK is between JBHT and SHBS
+DVBSBC is between BVNCG and HRTD
+PKSGQ is -250,+188 from WM
+HTQ is between QSB and GPBQMS
+WMGS is between THBS and BSM
+MNWSV is +349,+157 from JBVCCF
+KBJJ is +46,+1 from HTJ
+HJ is -182,-116 from DGTJ
+PVMMGB is -130,+296 from GSK
+QSGGGV is +49,+82 from NGPPRF
+NBCMVB is +18,-112 from WD
+NRBFV is between HWSWHG and CBMH
+DSPW is between BBTBW and SP
+NMNF is between BKKW and BJNC
+FRFPVP is +47,-350 from NGQPC
+CFTK is -175,+54 from NJRGDH
+SDRH is +98,-179 from QQPB
+NPJQ is -17,-105 from JTTPNG
+JHVGN is -121,+2 from BDJ
+BWTW is between FNW and HF
+WK is between CRJ and PGS
+WDKCMB is between TD and QNN
+RQVPDJ is +97,-117 from VCP
+NDMP is between HV and KTTH
+DQCCQ is between DRH and VDN
+KR is between JPTTBB and BBR
+SCTJ is +53,-137 from BBR
+CDBW is +105,+48 from DNWN
+TGGPVC is between JGF and BFBSQC
+STTNGQ is -375,-57 from THBS
+NBGKST is +7,+139 from QSGGGV
+MBFFFS is +125,+292 from CCMN
+KKPJNW is between SCTJ and QFSMHS
+RQQR is -31,+15 from BTH
+KDHJR is between NDVBPG and VMW
+RTSFTF is between QTS and BJWBWN
+VNJRJ is +134,+158 from DVFNQW
+MG is -12,+275 from DBRRN
+HTQ is +53,-185 from WQS
+BDDFK is between CMQVP and QR
+BBV is +214,+12 from WWWFR
+FHW is +204,+58 from VVNNDH
+SF is -46,-1 from SS
+NCK is +114,-202 from VPQQV
+FKV is +75,-65 from HJDR
+JSR is between QD and CPDR
+NT is between NQ and TS
+NNHBJQ is between TM and RQQR
+BH is +165,+92 from MHHSST
+QHT is between FVJ and KHTG
+WSTT is +206,+163 from SDRH
+FJHNMK is between TQNQHS and TVR
+HPTNV is between VQ and BW
+GC is +67,-199 from JGC
+JVH is between RQVPDJ and BWNGP
+SQRCQH is -4,-103 from TCD
+CRJ is +14,+169 from PNB
+WMGKG is between PVJN and JDNMHQ
+HCJ is between FBGS and PNDDS
+SKV is between DFNCNW and HHNJ
+SDK is between JFTG and RSD
+CB is +272,-62 from PKWHJH
+BDQ is between QPMR and WMPS
+HPTNV is -364,-343 from DVSBN
+DHGP is between SMQGD and BJ
+HHH is -85,-193 from RPGKK
+DNWN is between QVB and BH
+MG is between WWN and GDC
+RWKFP is between SBHK and NGT
+JBVK is between MNK and RJMCJN
+CMQVP is +151,+12 from NGWMJ
+GST is between DCKBGS and DNGJW
+DRGGN is between PNB and GNNGSB
+JWKS is -74,+61 from SK
+FWVDB is between KNFKMK and HMQSWB
+CTV is between MW and RNJGHP
+JV is +87,+57 from WQTPJS
+MTK is between RBJ and DKK
+SFRVK is +68,+73 from RTRCBD
+VFVBRH is between MHCGTK and NNCWP
+QCRDPD is +14,+153 from VSWHDJ
+SKV is -220,-216 from HQSJR
+RVBV is between SDM and KBGVP
+PNVKBC is between FHTP and TP
+RWK is between PSHTV and BTH
+BKKW is between FWSC and QRF
+SQ is -14,-153 from PJGWQ
+TVHFSB is between CHWN and KMQPNQ
+FCJ is between KTBGTN and TTBFHD
+DPFT is +198,+88 from QGBR
+CFTK is between TRMSNS and SQHS
+STG is between RB and WDCSN
+MQRSF is +72,+166 from DHGP
+DMW is -190,+200 from CRD
+BJWBWN is +131,-146 from JGVSJJ
+VWRFK is -69,-212 from VS
+QJNBV is +125,-163 from BWJ
+KVQTFG is -72,+112 from PQW
+KWVJ is between PVMMGB and JNPP
+MCRRP is -260,+170 from BBFHR
+NGWMJ is between BKTTQP and KPKG
+MHT is -108,+34 from QD
+GH is between PDWP and SMVRQ
+KMN is between JP and VPJCW
+JDCP is -165,-92 from QVB
+RCQK is between NHKGJB and MQR
+KMN is +46,-76 from WKNJ
+FKDQWB is between QQPCPW and HJDR
+NMBQDF is -185,+97 from VGGCHR
+SHJR is between DMDT and PKWHJH
+PF is between SFTT and RQ
+FQMJ is between GCWM and GSK
+DVBSBC is between KRN and HNNQ
+MCMJWP is +2,-155 from GF
+HHH is -85,-193 from QVSB
+RP is -365,+214 from BBVS
+BKD is between NNVPTC and JGF
+WWNHJV is +219,+205 from GST
+BDC is +46,+30 from DDKNK
+JGBJH is +99,-384 from QQPCPW
+NRMQQW is between TQNQHS and PVJDH
+JC is -188,-92 from WQTPJS
+CS is +107,-222 from QJ
+DB is between RTQ and NFVMNH
+GCWM is +130,-296 from JNPP
+BRH is between DJ and DP
+HM is between VTFKT and TCD
+CHQ is +53,+69 from GH
+JBHT is -344,-106 from CSH
+KBPC is between GNWQFH and NC
+BSR is between STFHMF and F
+BBFHR is between DVV and DFJGRK
+QB is +46,-31 from JKRP
+PSG is between RQ and SFTT
+KNFKMK is -30,+125 from KBJS
+FKBQ is between CSSVG and MVGSKR
+KWVJ is between VNQRVB and WHK
+RDMRQG is -131,+146 from QTS
+VQSRDR is between KBGVP and SDM
+NRBFV is between HWSWHG and PVJDH
+SCBJFC is -151,-12 from QR
+FCCPF is +69,+212 from KWMMV
+RTQ is +151,+223 from CPM
+GSFPN is -195,-44 from QRF
+PRVNB is between WSH and TNVH
+NFG is between JTVT and DNGJW
+GHRT is +102,-87 from GHQVDD
+DFJGRK is between WVR and FBQDP
+DVSBN is between WGGMQB and JKQ
+WGQ is -276,-203 from JFNF
+FBSFFD is between WPBGG and HHS
+PMG is between RCQK and FKQM
+BF is -196,+157 from JTVT
+TWT is -198,-88 from CHQT
+NJTGBD is between JBDGTC and DFSTDD
+WPDC is between NQKHCS and HCRBG
+MVKTH is between SQ and VSWHDJ
+RF is between JQ and PNVKBC
+JV is +87,+57 from NGDKBM
+NJRDQF is -117,+82 from MNTVTV
+KNGNJG is between FTM and QQ
+DJCH is +86,+132 from NGDGK
+WKDW is between GT and CMMJM
+MJCM is +102,-87 from GHQVDD
+WGN is +241,-101 from TRFRPP
+PMBDSR is between DSCC and RKF
+JBVCCF is between RS and JT
+GDC is -379,+325 from QCPQVF
+GVB is -36,-82 from HVSDQ
+DVN is between WD and GGPKPV
+CS is +107,-222 from GGJQ
+CTV is between TWJ and RNJGHP
+GJKFQ is +95,+75 from CSH
+WSTQ is between GHK and BTMBPJ
+VGGCHR is +9,-49 from GQS
+FKV is +75,-65 from BJJG
+WT is between JFTG and HVVPB
+SGM is +88,-171 from QTWN
+FPV is between DNSQ and KMK
+QJTSW is -137,-52 from VHRD
+PRVNB is between WSH and RHCSJ
+PBRCHT is between WSPC and WS
+WGHKDK is between MHHSST and JDCP
+JFJNG is between DQGNJH and QBTC
+WBPW is between BDJ and GCQB
+DRNSH is between JRWSHH and RN
+MCGG is between FQTWP and MND
+QRF is -14,+238 from TRDMHW
+TBBW is +132,-24 from BK
+NFVMNH is between DKK and RBJ
+MNTVTV is between WWSV and HRK
+VVTGKM is -53,-69 from QJTSW
+VKM is -44,-142 from SQHS
+BJJG is between KGGM and QHPPVN
+GQKBDP is between HW and QQPB
+FQMJ is -70,+137 from BDB
+DTKT is between JFSF and HVSDQ
+WRJN is -15,+261 from FPVTBH
+JSJ is -59,-201 from VQDHC
+RSMDF is between FVJ and GC
+KN is between PDWP and BWJ
+PJ is between FKWW and MTPDCB
+W is between WGKDD and WN
+SND is between RTDRJB and QCPQVF
+RPBF is between VRDHD and DJCH
+JC is -188,-92 from KJMWWP
+HFGDCB is between SS and KBJJ
+TGP is between BS and VQSRDR
+TKK is -428,-102 from RNPH
+PBSTTP is +96,-103 from QVGK
+BSR is between F and QRDR
+BMJPKV is -79,+17 from BWTW
+GMPDRG is -12,+275 from DBRRN
+CSK is -21,+29 from GGHVQ
+JWKS is -74,+61 from PJ
+KFMP is +306,+92 from QJ
+QVKQ is -17,-105 from JTTPNG
+DSCC is +67,-199 from JGC
+NGG is -97,+117 from BWNGP
+RHWHP is between KHMWM and HPS
+DGTJ is +90,+47 from RBHD
+FKJJH is between SJFHWH and FFP
+DVPTHW is -46,+31 from FCVRV
+FVJ is -37,-40 from MJVS
+HTQ is between QSB and SJFHWH
+SMQGD is -50,+276 from JP
+HP is between KP and HHRV
+RNM is -67,+158 from GQBK
+NDSPHH is between TGVQ and MND
+PVWN is -241,+101 from GCPGHV
+HJFNS is between NNHBJQ and KM
+NM is between RWKFP and CR
+JFSF is +36,+82 from SKGFRR
+NSCHBQ is +257,+93 from WPDC
+JRDMQK is +38,-26 from NQKHCS
+DBW is +60,-30 from QWVF
+NT is between NQ and SP
+WG is between PWMNR and MNK
+RJMCJN is between FMPQC and TPSSP
+DVKTPN is between MN and NVKNSQ
+HWVF is -86,-132 from VRDHD
+NDW is +91,+121 from DFSTDD
+KNQTHD is between GQBK and GJWFWR
+DRPSWQ is -19,+102 from VSPQ
+HJ is -182,-116 from CSK
+PHQWWF is between MVGSKR and CSSVG
+JDNMHQ is -230,-110 from RNK
+BS is between BSBHSJ and PKSGQ
+JHK is between GS and NKP
+QTVQCJ is +20,-59 from FRG
+PSG is between FKWW and MTPDCB
+BBTBW is between SQHS and TRMSNS
+KBPC is between GNWQFH and KR
+BBFHR is between QC and DVV
+TTBFHD is +108,+343 from WPBGG
+JBDGTC is -91,-121 from FKKD
+SVMFKD is between GMFJC and HN
+PK is between BSQCB and SDK
+WN is +104,-111 from BN
+QBHTTV is between NQTGVS and DR
+RQDM is +200,+178 from VSBF
+MTVTM is +321,-93 from CHQT
+PG is +355,+160 from HHHB
+MQBSS is +27,-288 from VQSRDR
+HW is between JFTG and HVVPB
+MDGW is between DMDT and NMNF
+VNQRVB is +72,-344 from VQ
+SHJR is between PKWHJH and GJWFWR
+DKTGQR is +95,-63 from FRFPVP
+PF is -30,+175 from VPQQV
+VNJRJ is +134,+158 from SKCK
+PSHTV is +31,-15 from TM
+GB is -298,-229 from TVR
+DMW is +46,+30 from DDKNK
+MQRSF is +72,+166 from HQG
+X is +20,-59 from FRG
+GRBQQ is -355,-160 from DHPB
+VQNTS is +330,-88 from STG
+TSN is -49,-55 from QF
+HCRBG is between RWPKC and VQDHC
+RS is between KSRNPQ and JSJ
+MJCM is between FH and KSQJS
+MBFFFS is between WSPC and WS
+GPBQMS is between TJVN and NWJF
+THF is between PVWN and TRFRPP
+JQV is -276,-203 from JFNF
+PPS is between CQC and MDQMJ
+KP is -119,+89 from PFGRG
+BBVS is -203,+59 from CMMJM
+GGHVQ is +358,+112 from VRJCD
+TVHFSB is between KMQPNQ and HFGDCB
+KTTH is between MHWJT and KP
+KKPJNW is +9,-49 from GQS
+PJKPB is between CJT and FCJ
+RTDRJB is +379,-325 from WWN
+CQVG is between NWJH and BVVVK
+TV is between SVMFKD and JVH
+VPJCW is +50,-276 from BJ
+TNMBQS is between RHDSGD and CMHTF
+WSTQ is between PBRCHT and GHK
+MSPTFN is between NM and NT
+BVVVK is +39,+59 from JCHVT
+QTVQCJ is between NWRD and QJNBV
+FBGS is between CHSGT and NCDT
+WR is between CPDR and MDC
+MNWSV is between FCVRV and QB
+BBV is +214,+12 from QQ
+WDKCMB is between QNN and GT
+NGDGK is -29,+18 from MFC
+BNWDRB is +193,-124 from TNVH
+WHV is between DBW and RNR
+DVFNQW is between VVPV and KVQTFG
+GQPMRG is between CJT and PRVB
+FVRS is +282,+271 from JTVT
+WMGKG is between GVB and SKGFRR
+WT is between GH and VVTGKM
+TNMBQS is between DRPSWQ and KPKG
+CQVG is +68,+73 from RTRCBD
+KTBGTN is -1,+37 from QJVBHP
+HJHW is +119,-89 from HHRV
+JGBJH is between PFGRG and HJHW
+DKC is -104,+111 from WGKDD
+CDBR is -23,+77 from DKTGQR
+TNMBQS is between DKC and BN
+BDDFK is between FQVVMB and RSVS
+TGP is between KRN and PR
+GHRT is +122,+170 from NPJQ
+BHQCDM is between JS and SQDM
+MCGG is between FQTWP and BKKW
+GGJQ is +80,-240 from PWB
+RHWHP is +47,-97 from RK
+RCT is -204,-58 from BQMS
+BKD is between NNVPTC and NBGKST
+NSFTH is between GQBK and DKD
+SQWP is -212,+216 from HRK
+HDBK is between TWJ and KJMWWP
+KNGNJG is between NDW and FKKD
+TSSP is +46,-76 from WKNJ
+RPBF is between NHKGJB and MQR
+PDWP is -125,+163 from NWRD
+RPGKK is +31,-49 from KSFFB
+CF is +358,+112 from VRJCD
+HHS is -108,-343 from KTBGTN
+TD is +324,-179 from NJRGDH
+GMFJC is +99,+162 from WTDN
+HRTD is +310,-114 from PPS
+FTM is between NWJF and TJVN
+D is between WTDN and SGW
+WDCSN is between TSSP and CHWN
+TSN is between GRBQQ and HHHB
+NCK is +114,-202 from SSPCTK
+GMPDRG is +151,+223 from CPM
+DSPW is between MRR and CF
+MTK is +96,-103 from QVGK
+BDC is between BQMS and FHW
+QWPV is between NFG and CN
+CN is +144,+427 from BJG
+MRR is +234,+111 from BQCR
+JRDMQK is +38,-26 from RVBV
+BVPVCC is -39,-59 from NWJH
+SFRVK is between DJ and DP
+PHQWWF is between TGVQ and GQKBDP
+DRGGN is between WPDC and NDMP
+HQG is -45,-54 from HP
+KCGF is between QCS and PNDDS
+NJRDQF is -117,+82 from WSTT
+DR is +151,-14 from VC
+NVMWD is +200,+178 from VSBF
+NQCSD is +96,+11 from TS
+JPTTBB is -53,+137 from QFSMHS
+CDBW is +105,+48 from QBHTTV
+NDVBPG is between HCJ and PWB
+MN is +416,-139 from FH
+GCQB is between FWTQ and CCK
+GNNGSB is -14,-169 from PGS
+CDBR is between PMPH and BGWV
+W is between QQBQMH and HWBGQ
+QRDR is between NGWMJ and SCBJFC
+MHT is -108,+34 from DFG
+SQWP is between HRW and VG
+CCMN is +1,+18 from DB
+QHT is between KHTG and STFHMF
+PMBDSR is between RKF and DVKTPN
+NBCMVB is +18,-112 from RHCSJ
+QDDCJ is between QJTSW and CHQ
+GB is -298,-229 from QWPV
+BNWDRB is +193,-124 from VDN
+BVRBJC is between HSJFPR and RNPH
+FWVDB is between HMQSWB and FHM
+QKQ is -190,+200 from CRD
+KDHJR is -46,-171 from NC
+KRN is -5,-368 from MHCGTK
+BDQ is between DPFT and CHQT
+RBN is between RN and JRWSHH
+JS is between WMPS and QPMR
+WGHKDK is between VCP and NGG
+FWTQ is -194,-4 from CQC
+DJVW is between GNTWSV and JDHQBD
+NGM is between SB and WCRMQQ
+CBMH is +222,+98 from THF
+QVKQ is between JKQ and WGGMQB
+WTDPW is -151,+14 from NQTGVS
+SSPCTK is -49,-55 from QF
+BTCHP is between NCDT and CHSGT
+FPV is between QTWN and DNSQ
+SGW is -99,-162 from HN
+WBPW is +47,-97 from RK
+MW is between VS and FCCPF
+HJFNS is between VC and WTDPW
+FBSFFD is between JKRP and DVPTHW
+JT is -208,-121 from SK
+BVRBJC is between RNPH and DRNSH
+VSC is +15,-261 from WRGHT
+JHK is between TTQKQN and NBCMVB
+GF is between JNF and SQRCQH
+DVN is between SBHK and NGT
+CMHTF is between JHVGN and WCKFM
+WKDW is between VSC and FPVTBH
+FKBQ is +234,+111 from BQCR
+BW is -72,+344 from WHK
+RP is between KWMMV and VWRFK
+PRVB is +19,-102 from KPKG
+VTFKT is +4,+103 from JNF
+QDDCJ is +138,+250 from GGPKPV
+GFQ is +72,-112 from VVPV
+RTSFTF is between WRJN and WRGHT
+BDC is between HPS and CP
+HDCGMJ is +230,+110 from PVJN
+GJKFQ is between FHTP and TP
+TBBW is +132,-24 from DM
+PJKPB is between FKJJH and CJT
+TVBQR is +90,+47 from RBHD
+BF is -196,+157 from WMGS
+DFG is between HCWKJB and QWVF
+JSR is between RWK and CPDR
+GKM is +76,-240 from QCS
+KSQJS is -416,+139 from NVKNSQ
+TVBQR is between HDCGMJ and RNK
+WNH is between QGBR and TWT
+SND is between FKDWDD and SVBC
+QSGGGV is between JCHVT and BVPVCC
+HSJFPR is between STTNGQ and QRMVHW
+NGDKBM is between HPS and KHMWM
+FJHNMK is between DQGNJH and QBTC
+RWPKC is +59,+201 from KSRNPQ
+KN is between KGGM and QHPPVN
+PJKPB is between QWPV and MRS
+DHPQPK is between JFJNG and MNWQ
+BSM is +375,+57 from QRMVHW
+FKDQWB is between PRVB and VSPQ
+=========================
+
+
+278 solved locations: dict_keys(['WPMNWF', 'N', 'MKNW', 'GMMCBT', 'WFRGQ', 'PJDPM', 'VQSGGM', 'MM', 'NRSSJ', 'BMDB', 'KPNN', 'JPSF', 'PJFCWV', 'RQMC', 'PQT', 'QWQRNC', 'TDGDB', 'HSDMW', 'PPMPCQ', 'JRPJBH', 'DGPVS', 'MVJS', 'WHJJ', 'NJGQ', 'MMQG', 'FBN', 'HVGH', 'VJ', 'CQWPPQ', 'KDDJP', 'PNW', 'NRHRD', 'NMCG', 'KSWQK', 'MMQNJM', 'QHBB', 'HC', 'JNR', 'TC', 'GRJV', 'QWTKM', 'FQS', 'QNT', 'HQM', 'TTQ', 'SR', 'RWNPG', 'RRK', 'HG', 'SPHT', 'S', 'FF', 'QQB', 'VPTRHG', 'QH', 'NQDHM', 'THK', 'NF', 'JVKQ', 'SNSC', 'JJKT', 'SMVNCC', 'FBDDJH', 'TGJSCS', 'KQCRJ', 'SMRT', 'RKB', 'BPP', 'CVFCNJ', 'TKH', 'SNCGH', 'CV', 'TJ', 'SBM', 'RBTHK', 'RD', 'MSVTQR', 'TDB', 'NBWSF', 'MTM', 'TT', 'VTWSM', 'DBMKVD', 'TQKR', 'WWMQ', 'CJJFFW', 'WGCBN', 'KFD', 'MQ', 'GM', 'GWVNKR', 'RGP', 'TRFC', 'FSCKT', 'PMMHC', 'DTQSK', 'NFRR', 'SVF', 'SRM', 'SKRFK', 'VJRRPC', 'TNP', 'MPNDT', 'MMPCB', 'GMHGDQ', 'TBSVJJ', 'BNT', 'KVKGFK', 'HSWK', 'DSSV', 'CMQ', 'WWR', 'VVBVSM', 'JHTV', 'TTDNW', 'MBB', 'BCMJJM', 'HJBK', 'RJMMH', 'CQSFJQ', 'HS', 'NGGQQ', 'CNHTGV', 'FPTSJ', 'QFHW', 'KWDTB', 'PT', 'SNHQB', 'DTMBCR', 'CRF', 'JWCWB', 'GKNNR', 'PKVD', 'HBGQS', 'WBS', 'CGRSFQ', 'QKTR', 'WH', 'HKQ', 'MPT', 'TBWDBP', 'HT', 'BPW', 'SWKNV', 'GJBQH', 'PKFV', 'CMFRJG', 'QQNQFF', 'NFJDC', 'DSCG', 'VKP', 'C', 'NJ', 'RW', 'KCSRP', 'CBNDVB', 'SGJ', 'NK', 'MB', 'HHPGMW', 'FTDW', 'JGFPS', 'RH', 'PTW', 'KQCVMW', 'KK', 'TCNMNK', 'TVS', 'DKCB', 'SVTPVK', 'GQDVQ', 'HH', 'HJD', 'BV', 'QS', 'FHS', 'GQC', 'PRJPF', 'T', 'FVSBRD', 'DDCF', 'PJW', 'PDV', 'MKQVSJ', 'WWVCC', 'CDQT', 'QMTWSS', 'TDDM', 'CCTKHT', 'DW', 'WMB', 'VFWSTF', 'TBW', 'GHP', 'JRRQHH', 'KGRHHT', 'BWBS', 'VM', 'GTHNPD', 'CNPGD', 'PBFP', 'NR', 'PD', 'FKQQS', 'DHV', 'GSB', 'NSD', 'KNRBM', 'R', 'RWMMK', 'DQNPK', 'VGHDPB', 'FQB', 'QGH', 'GWHKSW', 'NRJ', 'VR', 'BM', 'TQQR', 'PHF', 'FRRPS', 'MQNNDJ', 'CWJGRC', 'BT', 'CWWC', 'HTMVWH', 'QNKNNM', 'NTDRKT', 'RCCVS', 'WCBHSG', 'DTC', 'KBQH', 'KMH', 'VHWHF', 'FDJMHT', 'J', 'PS', 'JDPTJP', 'VSNTVK', 'DCP', 'NWC', 'QT', 'DQ', 'TR', 'QRMD', 'WJFR', 'VTTQG', 'PW', 'HK', 'MF', 'M', 'FGV', 'QM', 'WWP', 'CQQ', 'FSRBC', 'MGNKRG', 'G', 'VSSP', 'FP', 'QKFTC', 'RGN', 'V', 'GWHD', 'GTVTG', 'DVMN', 'B', 'K', 'QGJ', 'CJ', 'SKTSTM', 'P', 'DTVT', 'Q', 'GWMHKW', 'H', 'PRCKNB', 'SHOVEL'])
