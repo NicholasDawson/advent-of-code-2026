@@ -2,7 +2,7 @@
 # to make later computations easier
 board = []
 
-FILENAME = "input"
+FILENAME = "testinput3"
 with open(f"./09/{FILENAME}.txt", "r") as file:
     line = file.readline().rstrip()
     while line != "":
@@ -20,13 +20,20 @@ def hash_file(path: str) -> str:
         return hashlib.file_digest(f, "sha256").hexdigest()[:8]
 
 
+def write_board_for_diff(time: int):
+    program_hash = hash_file("./09/09.py")
+    with open(f"./09/solution-{FILENAME}-{program_hash}.txt", "w") as file:
+        file.write(str(time) + "\n")
+        for row in board[1:-1]:
+            pretty_row = "".join([x for x in row[1:-1]])
+            file.write(pretty_row + "\n")
+
+
 def print_board():
-    print()
-    for row in board:
-        for char in row:
+    for row in board[1:-1]:
+        for char in row[1:-1]:
             print(char, end="")
         print()
-    print()
 
 
 def write_pretty_board():
@@ -50,8 +57,6 @@ def write_pretty_board():
             file.write(pretty_row + "\n")
 
 
-# print_board()
-
 past_change_count = 9999
 current_change_count = 0
 while past_change_count != current_change_count:
@@ -69,40 +74,32 @@ while past_change_count != current_change_count:
             right = board[i][j + 1]
 
             # wedge into a corner
-            if up in "#LJ" and left in "#7J":
+            if up in "#LJ-" and left in "#7J|":
                 board[i][j] = "F"
                 current_change_count += 1
-                continue
-            elif up in "#LJ" and right in "#FL":
+            elif up in "#LJ-" and right in "#FL|":
                 board[i][j] = "7"
                 current_change_count += 1
-                continue
-            elif down in "#F7" and left in "#7J":
+            elif down in "#F7-" and left in "#7J|":
                 board[i][j] = "L"
                 current_change_count += 1
-                continue
-            elif down in "#F7" and right in "#FL":
+            elif down in "#F7-" and right in "#FL|":
                 board[i][j] = "J"
                 current_change_count += 1
-                continue
 
             # connect open angles
             elif up in "F7|" and right in "7J-":
                 board[i][j] = "L"
                 current_change_count += 1
-                continue
             elif up in "F7|" and left in "FL-":
                 board[i][j] = "J"
                 current_change_count += 1
-                continue
             elif down in "LJ|" and right in "7J-":
                 board[i][j] = "F"
                 current_change_count += 1
-                continue
             elif down in "LJ|" and left in "FL-":
                 board[i][j] = "7"
                 current_change_count += 1
-                continue
 
     # print_board()
 
@@ -131,8 +128,6 @@ while past_change_count != current_change_count:
                         current_change_count += 1
                 except IndexError:
                     pass
-
-    # print_board()
 
 
 # We have the board built, now I try to calculate the print time
@@ -166,5 +161,7 @@ for i in range(1, len(board) - 1):
         char_actual = board[i][j]
         total_time += calculate_position_factor(i_actual, j_actual, char_actual)
 
-print("Part 1:", total_time)
+print(total_time)
 write_pretty_board()
+write_board_for_diff(total_time)
+print_board()
