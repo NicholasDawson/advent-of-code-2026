@@ -1,8 +1,10 @@
 # build the board and surround it with obstacles
 # to make later computations easier
+from enum import Enum
+
 board = []
 
-FILENAME = "testinput3"
+FILENAME = "input"
 with open(f"./09/{FILENAME}.txt", "r") as file:
     line = file.readline().rstrip()
     while line != "":
@@ -57,11 +59,74 @@ def write_pretty_board():
             file.write(pretty_row + "\n")
 
 
-past_change_count = 9999
+class TraceProp(Enum):
+    UNKNOWN = 0
+    TRACE_UP = 1
+    TRACE_RIGHT = 2
+    TRACE_DOWN = 3
+    TRACE_LEFT = 4
+    WALL_UP = 5
+    WALL_RIGHT = 6
+    WALL_DOWN = 7
+    WALL_LEFT = 8
+
+
+PLACEABLE_CHARS = {"-", "|", "F", "7", "L", "J"}
+
+CHAR_PROPS = {
+    "#": {
+        TraceProp.WALL_UP,
+        TraceProp.WALL_DOWN,
+        TraceProp.WALL_LEFT,
+        TraceProp.WALL_RIGHT,
+    },
+    ".": {TraceProp.UNKNOWN},
+    "-": {
+        TraceProp.WALL_UP,
+        TraceProp.WALL_DOWN,
+        TraceProp.TRACE_LEFT,
+        TraceProp.TRACE_RIGHT,
+    },
+    "|": {
+        TraceProp.TRACE_UP,
+        TraceProp.TRACE_DOWN,
+        TraceProp.WALL_LEFT,
+        TraceProp.WALL_RIGHT,
+    },
+    "F": {
+        TraceProp.WALL_UP,
+        TraceProp.TRACE_RIGHT,
+        TraceProp.TRACE_DOWN,
+        TraceProp.WALL_LEFT,
+    },
+    "7": {
+        TraceProp.WALL_UP,
+        TraceProp.TRACE_LEFT,
+        TraceProp.TRACE_DOWN,
+        TraceProp.WALL_RIGHT,
+    },
+    "L": {
+        TraceProp.WALL_DOWN,
+        TraceProp.TRACE_RIGHT,
+        TraceProp.TRACE_UP,
+        TraceProp.WALL_LEFT,
+    },
+    "J": {
+        TraceProp.WALL_DOWN,
+        TraceProp.TRACE_UP,
+        TraceProp.TRACE_LEFT,
+        TraceProp.WALL_RIGHT,
+    },
+}
+
+
+past_change_count = -1
 current_change_count = 0
+
 while past_change_count != current_change_count:
     past_change_count = current_change_count
     current_change_count = 0
+
     # fill in traces at each corner
     for i in range(1, len(board) - 1):
         for j in range(1, len(board) - 1):
@@ -73,61 +138,45 @@ while past_change_count != current_change_count:
             left = board[i][j - 1]
             right = board[i][j + 1]
 
-            # wedge into a corner
-            if up in "#LJ-" and left in "#7J|":
-                board[i][j] = "F"
-                current_change_count += 1
-            elif up in "#LJ-" and right in "#FL|":
-                board[i][j] = "7"
-                current_change_count += 1
-            elif down in "#F7-" and left in "#7J|":
-                board[i][j] = "L"
-                current_change_count += 1
-            elif down in "#F7-" and right in "#FL|":
-                board[i][j] = "J"
-                current_change_count += 1
+            required_props = set()
 
-            # connect open angles
-            elif up in "F7|" and right in "7J-":
-                board[i][j] = "L"
-                current_change_count += 1
-            elif up in "F7|" and left in "FL-":
-                board[i][j] = "J"
-                current_change_count += 1
-            elif down in "LJ|" and right in "7J-":
-                board[i][j] = "F"
-                current_change_count += 1
-            elif down in "LJ|" and left in "FL-":
-                board[i][j] = "7"
-                current_change_count += 1
+            # fmt: off
+            # UP
+            if TraceProp.UNKNOWN in CHAR_PROPS[up] or TraceProp.WALL_DOWN in CHAR_PROPS[up]:
+                required_props.add(TraceProp.WALL_UP)
+            if TraceProp.UNKNOWN in CHAR_PROPS[up] or TraceProp.TRACE_DOWN in CHAR_PROPS[up]:
+                required_props.add(TraceProp.TRACE_UP)
 
-    # print_board()
+            # DOWN
+            if TraceProp.UNKNOWN in CHAR_PROPS[down] or TraceProp.WALL_UP in CHAR_PROPS[down]:
+                required_props.add(TraceProp.WALL_DOWN)
+            if TraceProp.UNKNOWN in CHAR_PROPS[down] or TraceProp.TRACE_UP in CHAR_PROPS[down]:
+                required_props.add(TraceProp.TRACE_DOWN)
 
-    # now try to fill in horizontal or vertical traces that are obvious
-    for i in range(1, len(board) - 1):
-        for j in range(1, len(board) - 1):
-            down = board[i + 1][j]
-            right = board[i][j + 1]
+            # LEFT
+            if TraceProp.UNKNOWN in CHAR_PROPS[left] or TraceProp.WALL_RIGHT in CHAR_PROPS[left]:
+                required_props.add(TraceProp.WALL_LEFT)
+            if TraceProp.UNKNOWN in CHAR_PROPS[left] or TraceProp.TRACE_RIGHT in CHAR_PROPS[left]:
+                required_props.add(TraceProp.TRACE_LEFT)
 
-            # check right to left
-            if board[i][j] in "FL-" and right == ".":
-                try:
-                    right2 = board[i][j + 2]
-                    if right2 in "7J-":
-                        board[i][j + 1] = "-"
-                        current_change_count += 1
-                except IndexError:
-                    pass
+            # RIGHT
+            if TraceProp.UNKNOWN in CHAR_PROPS[right] or TraceProp.WALL_LEFT in CHAR_PROPS[right]:
+                required_props.add(TraceProp.WALL_RIGHT)
+            if TraceProp.UNKNOWN in CHAR_PROPS[right] or TraceProp.TRACE_LEFT in CHAR_PROPS[right]:
+                required_props.add(TraceProp.TRACE_RIGHT)
+            # fmt: on
 
-            # check up to down
-            if board[i][j] in "F7|" and down == ".":
-                try:
-                    down2 = board[i + 2][j]
-                    if down2 in "LJ|":
-                        board[i + 1][j] = "|"
-                        current_change_count += 1
-                except IndexError:
-                    pass
+            # now we have identified what critera our character must have
+            # lets find what characters could be placed
+            candidates = []
+            for char in PLACEABLE_CHARS:
+                if CHAR_PROPS[char].issubset(required_props):
+                    candidates.append(char)
+
+            # if only one character matches the criteria we can place it
+            if len(candidates) == 1:
+                board[i][j] = candidates[0]
+                current_change_count += 1
 
 
 # We have the board built, now I try to calculate the print time
@@ -164,4 +213,4 @@ for i in range(1, len(board) - 1):
 print(total_time)
 write_pretty_board()
 write_board_for_diff(total_time)
-print_board()
+# print_board()
