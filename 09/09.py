@@ -120,10 +120,10 @@ CHAR_PROPS = {
 }
 
 
-past_change_count = -1
+past_change_count = 9999
 current_change_count = 0
 
-while past_change_count != current_change_count:
+while past_change_count > 0 or current_change_count > 0:
     past_change_count = current_change_count
     current_change_count = 0
 
@@ -177,7 +177,6 @@ while past_change_count != current_change_count:
             if len(candidates) == 1:
                 board[i][j] = candidates[0]
                 current_change_count += 1
-
 
 # We have the board built, now I try to calculate the print time
 BASE_TIME = {
