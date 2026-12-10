@@ -1,0 +1,139 @@
+# build the board and surround it with obstacles
+# to make later computations easier
+board = []
+with open("./09/input.txt", "r") as file:
+    line = file.readline().rstrip()
+    while line != "":
+        board.append(["#"] + list(line) + ["#"])
+        line = file.readline().rstrip()
+
+    board.insert(0, ["#"] * len(board[0]))
+    board.append(["#"] * len(board[0]))
+
+
+def print_board():
+    print()
+    for row in board:
+        for char in row:
+            print(char, end="")
+        print()
+    print()
+
+
+print_board()
+
+past_change_count = 9999
+current_change_count = 0
+while past_change_count != current_change_count:
+    past_change_count = current_change_count
+    current_change_count = 0
+    # fill in traces at each corner
+    for i in range(1, len(board) - 1):
+        for j in range(1, len(board) - 1):
+            if board[i][j] != ".":
+                continue
+
+            up = board[i - 1][j]
+            down = board[i + 1][j]
+            left = board[i][j - 1]
+            right = board[i][j + 1]
+
+            # wedge into a corner
+            if up in "#LJ" and left in "#7J":
+                board[i][j] = "F"
+                current_change_count += 1
+                continue
+            elif up in "#LJ" and right in "#FL":
+                board[i][j] = "7"
+                current_change_count += 1
+                continue
+            elif down in "#F7" and left in "#7J":
+                board[i][j] = "L"
+                current_change_count += 1
+                continue
+            elif down in "#F7" and right in "#FL":
+                board[i][j] = "J"
+                current_change_count += 1
+                continue
+
+            # connect open angles
+            elif up in "F7|" and right in "7J-":
+                board[i][j] = "L"
+                current_change_count += 1
+                continue
+            elif up in "F7|" and left in "FL-":
+                board[i][j] = "J"
+                current_change_count += 1
+                continue
+            elif down in "LJ|" and right in "7J-":
+                board[i][j] = "F"
+                current_change_count += 1
+                continue
+            elif down in "LJ|" and left in "FL-":
+                board[i][j] = "7"
+                current_change_count += 1
+                continue
+
+    print_board()
+
+    # now try to fill in horizontal or vertical traces that are obvious
+    for i in range(1, len(board) - 1):
+        for j in range(1, len(board) - 1):
+            down = board[i + 1][j]
+            right = board[i][j + 1]
+
+            # check right to left
+            if board[i][j] in "FL-" and right == ".":
+                try:
+                    right2 = board[i][j + 2]
+                    if right2 in "7J-":
+                        board[i][j + 1] = "-"
+                        current_change_count += 1
+                except IndexError:
+                    pass
+
+            # check up to down
+            if board[i][j] in "F7|" and down == ".":
+                try:
+                    down2 = board[i + 2][j]
+                    if down2 in "LJ|":
+                        board[i + 1][j] = "|"
+                        current_change_count += 1
+                except IndexError:
+                    pass
+
+    print_board()
+
+
+# We have the board built, now I try to calculate the print time
+BASE_TIME = {
+    "|": 2,
+    "-": 3,
+    "F": 5,
+    "7": 7,
+    "L": 11,
+    "J": 13,
+}
+
+
+def calculate_position_factor(i: int, j: int, char: str) -> int:
+    if char not in BASE_TIME:
+        return 0
+
+    # add 1 for each tile between this one and the top edge
+    top_adder = i * 1
+    # add 1000 for each tile between this one and the left edge
+    left_adder = j * 1000
+
+    return BASE_TIME[char] * (1 + top_adder + left_adder)
+
+
+total_time = 0
+for i in range(1, len(board) - 1):
+    for j in range(1, len(board) - 1):
+        i_actual = i - 1
+        j_actual = j - 1
+        char_actual = board[i][j]
+        total_time += calculate_position_factor(i_actual, j_actual, char_actual)
+
+print("Part 1:", total_time)
