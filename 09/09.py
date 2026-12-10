@@ -20,7 +20,27 @@ def print_board():
     print()
 
 
-print_board()
+def write_pretty_board():
+    # ┌─┐
+    # │ │
+    # └─┘
+    PRETTY_CHARS = {
+        "|": "│",
+        "-": "─",
+        "F": "┌",
+        "7": "┐",
+        "L": "└",
+        "J": "┘",
+        ".": ".",
+        "#": "█",
+    }
+    with open("./09/pretty-board.txt", "w") as file:
+        for row in board:
+            pretty_row = "".join([PRETTY_CHARS[x] for x in row])
+            file.write(pretty_row + "\n")
+
+
+# print_board()
 
 past_change_count = 9999
 current_change_count = 0
@@ -74,7 +94,7 @@ while past_change_count != current_change_count:
                 current_change_count += 1
                 continue
 
-    print_board()
+    # print_board()
 
     # now try to fill in horizontal or vertical traces that are obvious
     for i in range(1, len(board) - 1):
@@ -102,7 +122,7 @@ while past_change_count != current_change_count:
                 except IndexError:
                     pass
 
-    print_board()
+    # print_board()
 
 
 # We have the board built, now I try to calculate the print time
@@ -137,3 +157,4 @@ for i in range(1, len(board) - 1):
         total_time += calculate_position_factor(i_actual, j_actual, char_actual)
 
 print("Part 1:", total_time)
+write_pretty_board()

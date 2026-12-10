@@ -1,0 +1,20 @@
+1) I need to look around characters and deduce more scenarios where a character is force
+for example if I have this situation:
+┌┐┌┐┌┐█
+│└┘..│.
+└*...│.
+█┌...└─
+
+At the * I can deduce the char must be (-) because
+if I go up, or down I hit a wall.
+
+These are the types of cases I'm missing I think...
+
+┐█┌┐█┌
+│.....
+│*─..┐
+└─....
+
+Another example is at the above *
+If I go down or left I hit a wall, but if I go up
+then it's valid
