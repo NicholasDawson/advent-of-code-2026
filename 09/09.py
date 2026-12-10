@@ -1,7 +1,9 @@
 # build the board and surround it with obstacles
 # to make later computations easier
 board = []
-with open("./09/input.txt", "r") as file:
+
+FILENAME = "input"
+with open(f"./09/{FILENAME}.txt", "r") as file:
     line = file.readline().rstrip()
     while line != "":
         board.append(["#"] + list(line) + ["#"])
@@ -9,6 +11,13 @@ with open("./09/input.txt", "r") as file:
 
     board.insert(0, ["#"] * len(board[0]))
     board.append(["#"] * len(board[0]))
+
+import hashlib
+
+
+def hash_file(path: str) -> str:
+    with open(path, "rb") as f:
+        return hashlib.file_digest(f, "sha256").hexdigest()[:8]
 
 
 def print_board():
@@ -34,7 +43,8 @@ def write_pretty_board():
         ".": ".",
         "#": "█",
     }
-    with open("./09/pretty-board.txt", "w") as file:
+    program_hash = hash_file("./09/09.py")
+    with open(f"./09/{FILENAME}-visu-{program_hash}.txt", "w") as file:
         for row in board:
             pretty_row = "".join([PRETTY_CHARS[x] for x in row])
             file.write(pretty_row + "\n")
